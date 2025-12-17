@@ -1,22 +1,38 @@
 import ExampleCard from "../components/ExampleCard";
-import BadExample1 from "../examples/Section1/BadExample1";
-import GoodExample1 from "../examples/Section1/GoodExample1";
+import type { ExampleSection } from "../examples/model";
 
-const SectionContainer: React.FC = () => {
+interface SectionContainerProps {
+  section: ExampleSection;
+}
+
+const SectionContainer: React.FC<SectionContainerProps> = ({ section }) => {
   return (
-    <div className="mx-auto max-w-6xl p-8">
-      <h1 className="text-3xl font-extrabold mb-8 text-indigo-700">
-        Sección 1: Demostración de Buenas Prácticas
-      </h1>
+    <div className="mx-auto max-w-6xl p-8 space-y-8">
+      <header>
+        <h1 className="text-3xl font-extrabold text-indigo-700">
+          {section.name}
+        </h1>
+        {section.description && (
+          <p className="mt-2 text-slate-600 text-sm">{section.description}</p>
+        )}
+      </header>
 
-      <div className="flex flex-wrap gap-8 justify-center mb-10">
-        <ExampleCard title="❌ MALO: Uso de Any" type="bad">
-          <BadExample1 />
-        </ExampleCard>
-        <ExampleCard title="✅ BIEN: Tipado Estricto" type="good">
-          <GoodExample1 />
-        </ExampleCard>
-      </div>
+      {section.examples.map((example) => (
+        <section key={example.id} className="space-y-4">
+          {example.description && (
+            <p className="text-slate-700 text-sm">{example.description}</p>
+          )}
+
+          <div className="flex flex-wrap gap-8 justify-center mb-6">
+            <ExampleCard title={example.titleBad} type="bad">
+              <example.BadComponent />
+            </ExampleCard>
+            <ExampleCard title={example.titleGood} type="good">
+              <example.GoodComponent />
+            </ExampleCard>
+          </div>
+        </section>
+      ))}
     </div>
   );
 };
